@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyPaisa - Mobile Wallet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .balance-card {
+            background-color: white;
+            color: #333;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .balance-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .balance-amount {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #2575fc;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            padding: 20px;
+            background-color: white;
+        }
+        
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            background-color: #f8f9fa;
+        }
+        
+        .menu-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .menu-icon i {
+            color: white;
+            font-size: 20px;
+        }
+        
+        .menu-label {
+            font-size: 12px;
+            text-align: center;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .section-title {
+            padding: 15px 20px 5px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            border-top: 1px solid #eee;
+            background-color: white;
+        }
+        
+        .banks-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 15px 20px;
+            background-color: white;
+        }
+        
+        .bank-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .bank-item:hover {
+            background-color: #e9ecef;
+            transform: translateY(-3px);
+        }
+        
+        .bank-logo {
+            width: 40px;
+            height: 40px;
+            background-color: #ddd;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 10px;
+        }
+        
+        .bank-name {
+            font-size: 11px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .form-container {
+            padding: 20px;
+            display: none;
+            background-color: white;
+        }
+        
+        .form-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #333;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .processing {
+            text-align: center;
+            padding: 40px 20px;
+            display: none;
+            background-color: white;
+        }
+        
+        .processing-icon {
+            font-size: 60px;
+            color: #6a11cb;
+            margin-bottom: 20px;
+        }
+        
+        .processing-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background-color: #eee;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            width: 0%;
+            animation: progress 5s linear forwards;
+        }
+        
+        @keyframes progress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        
+        .success {
+            text-align: center;
+            padding: 40px 20px;
+            display: none;
+            background-color: white;
+        }
+        
+        .success-icon {
+            font-size: 60px;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        
+        .success-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .txn-id {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: monospace;
+        }
+        
+        .dashboard {
+            padding: 20px;
+            display: none;
+            background-color: white;
+        }
+        
+        .dashboard-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #333;
+        }
+        
+        .transaction-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .transaction-details {
+            flex: 1;
+        }
+        
+        .transaction-type {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .transaction-date {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .transaction-amount {
+            font-weight: 600;
+        }
+        
+        .deposit {
+            color: #28a745;
+        }
+        
+        .withdraw {
+            color: #dc3545;
+        }
+        
+        .login-form {
+            padding: 30px 20px;
+            background-color: white;
+        }
+        
+        .login-title {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .footer {
+            padding: 15px 20px;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+            background-color: white;
+        }
+        
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="notification" id="notification"></div>
+    
+    <div class="container">
+        <!-- Login Screen -->
+        <div class="login-form" id="loginScreen">
+            <div class="login-title">EasyPaisa Login</div>
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username">
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password">
+            </div>
+            <button class="btn" id="loginBtn">Login</button>
+            <div class="footer">
+                Forgot your password? <a href="#" style="color: #2575fc;">Click here</a>
+            </div>
+        </div>
+        
+        <!-- Main Dashboard -->
+        <div id="mainDashboard" style="display: none;">
+            <div class="header">
+                <div class="back-btn" id="backToLogin">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+                <div class="logo">
+                    <i class="fas fa-wallet"></i>EasyPaisa
+                </div>
+                <div class="balance-card">
+                    <div class="balance-label">Available Balance</div>
+                    <div class="balance-amount" id="balanceAmount">Rs. 45,000</div>
+                    <div class="balance-label">Account: Fareed Abbas</div>
+                </div>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="menu-item" id="sendMoneyBtn">
+                    <div class="menu-icon">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                    <div class="menu-label">Send Money</div>
+                </div>
+                <div class="menu-item" id="packageBtn">
+                    <div class="menu-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <div class="menu-label">Package</div>
+                </div>
+                <div class="menu-item" id="billingBtn">
+                    <div class="menu-icon">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <div class="menu-label">Billing</div>
+                </div>
+                <div class="menu-item" id="sendToBankBtn">
+                    <div class="menu-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="menu-label">Send to Bank</div>
+                </div>
+                <div class="menu-item" id="insuranceBtn">
+                    <div class="menu-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="menu-label">Insurance</div>
+                </div>
+                <div class="menu-item" id="oneRupeeDrawBtn">
+                    <div class="menu-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <div class="menu-label">1 Rupee Draw</div>
+                </div>
+                <div class="menu-item" id="depositBtn">
+                    <div class="menu-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <div class="menu-label">Deposit</div>
+                </div>
+                <div class="menu-item" id="transactionHistoryBtn">
+                    <div class="menu-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <div class="menu-label">History</div>
+                </div>
+            </div>
+            
+            <div class="section-title">Send to Bank</div>
+            <div class="banks-grid">
+                <div class="bank-item" data-bank="easypaisa">
+                    <div class="bank-logo" style="background-color: #6a11cb; color: white;">EP</div>
+                    <div class="bank-name">EasyPaisa</div>
+                </div>
+                <div class="bank-item" data-bank="jazzcash">
+                    <div class="bank-logo" style="background-color: #e6007e; color: white;">JC</div>
+                    <div class="bank-name">JazzCash</div>
+                </div>
+                <div class="bank-item" data-bank="nbp">
+                    <div class="bank-logo" style="background-color: #1e5f1e; color: white;">NBP</div>
+                    <div class="bank-name">National Bank</div>
+                </div>
+                <div class="bank-item" data-bank="alfalah">
+                    <div class="bank-logo" style="background-color: #0056a3; color: white;">BAF</div>
+                    <div class="bank-name">Bank Alfalah</div>
+                </div>
+                <div class="bank-item" data-bank="mcb">
+                    <div class="bank-logo" style="background-color: #e31837; color: white;">MCB</div>
+                    <div class="bank-name">MCB Bank</div>
+                </div>
+                <div class="bank-item" data-bank="hbl">
+                    <div class="bank-logo" style="background-color: #0066a1; color: white;">HBL</div>
+                    <div class="bank-name">HBL</div>
+                </div>
+                <div class="bank-item" data-bank="ubl">
+                    <div class="bank-logo" style="background-color: #ff6600; color: white;">UBL</div>
+                    <div class="bank-name">UBL</div>
+                </div>
+                <div class="bank-item" data-bank="allied">
+                    <div class="bank-logo" style="background-color: #1a4780; color: white;">ABL</div>
+                    <div class="bank-name">Allied Bank</div>
+                </div>
+                <div class="bank-item" data-bank="other">
+                    <div class="bank-logo" style="background-color: #666; color: white;">OTH</div>
+                    <div class="bank-name">Other Banks</div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                EasyPaisa - Pakistan's #1 Mobile Wallet
+            </div>
+        </div>
+        
+        <!-- Send Money Form -->
+        <div class="form-container" id="sendMoneyForm">
+            <div class="back-btn" id="backFromSendMoney">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="form-title">Send Money</div>
+            <div class="input-group">
+                <label for="accountNumber">Account Number</label>
+                <input type="text" id="accountNumber" placeholder="Enter account number">
+            </div>
+            <div class="input-group">
+                <label for="accountName">Account Holder Name</label>
+                <input type="text" id="accountName" placeholder="Enter account holder name">
+            </div>
+            <div class="input-group">
+                <label for="amount">Amount (Rs.)</label>
+                <input type="number" id="amount" placeholder="Enter amount">
+            </div>
+            <button class="btn" id="sendBtn">Send Money</button>
+        </div>
+        
+        <!-- Processing Screen -->
+        <div class="processing" id="processingScreen">
+            <div class="processing-icon">
+                <i class="fas fa-cog fa-spin"></i>
+            </div>
+            <div class="processing-text">Processing your transaction</div>
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+            <div>Please wait...</div>
+        </div>
+        
+        <!-- Success Screen -->
+        <div class="success" id="successScreen">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="success-text">Transaction Successful!</div>
+            <div class="txn-id" id="transactionId">TXN-9876543210</div>
+            <button class="btn" id="backToDashboard">Back to Dashboard</button>
+        </div>
+        
+        <!-- Deposit Form -->
+        <div class="form-container" id="depositForm">
+            <div class="back-btn" id="backFromDeposit">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="form-title">Deposit Money</div>
+            <div class="input-group">
+                <label for="depositAmount">Amount (Rs.)</label>
+                <input type="number" id="depositAmount" placeholder="Enter amount to deposit">
+            </div>
+            <div class="input-group">
+                <label for="depositMethod">Deposit Method</label>
+                <input type="text" id="depositMethod" placeholder="Bank transfer, cash, etc.">
+            </div>
+            <button class="btn" id="depositSubmitBtn">Deposit</button>
+        </div>
+        
+        <!-- Transaction History -->
+        <div class="dashboard" id="transactionHistory">
+            <div class="back-btn" id="backFromHistory">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="dashboard-title">Transaction History</div>
+            <div class="transaction-list" id="transactionList">
+                <!-- Transactions will be added here dynamically -->
+            </div>
+        </div>
+        
+        <!-- Package Screen -->
+        <div class="dashboard" id="packageScreen">
+            <div class="back-btn" id="backFromPackage">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="dashboard-title">Packages</div>
+            <div class="transaction-list">
+                <div class="transaction-item">
+                    <div class="transaction-details">
+                        <div class="transaction-type">Weekly Bundle</div>
+                        <div class="transaction-date">1GB + 500 SMS + On-net minutes</div>
+                    </div>
+                    <div class="transaction-amount deposit">Rs. 150</div>
+                </div>
+                <div class="transaction-item">
+                    <div class="transaction-details">
+                        <div class="transaction-type">Monthly Bundle</div>
+                        <div class="transaction-date">10GB + 1000 SMS + Unlimited on-net</div>
+                    </div>
+                    <div class="transaction-amount deposit">Rs. 500</div>
+                </div>
+                <div class="transaction-item">
+                    <div class="transaction-details">
+                        <div class="transaction-type">Social Package</div>
+                        <div class="transaction-date">Unlimited WhatsApp, Facebook</div>
+                    </div>
+                    <div class="transaction-amount deposit">Rs. 100</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Billing Screen -->
+        <div class="dashboard" id="billingScreen">
+            <div class="back-btn" id="backFromBilling">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="dashboard-title">Pay Bills</div>
+            <div class="transaction-list">
+                <div class="transaction-item" style="cursor: pointer;" onclick="showNotification('Electricity bill payment screen opened')">
+                    <div class="transaction-details">
+                        <div class="transaction-type">Electricity Bill</div>
+                        <div class="transaction-date">IESCO, LESCO, K-Electric</div>
+                    </div>
+                    <div class="transaction-amount"><i class="fas fa-chevron-right"></i></div>
+                </div>
+                <div class="transaction-item" style="cursor: pointer;" onclick="showNotification('Gas bill payment screen opened')">
+                    <div class="transaction-details">
+                        <div class="transaction-type">Gas Bill</div>
+                        <div class="transaction-date">SNGPL, SSGC</div>
+                    </div>
+                    <div class="transaction-amount"><i class="fas fa-chevron-right"></i></div>
+                </div>
+                <div class="transaction-item" style="cursor: pointer;" onclick="showNotification('Water bill payment screen opened')">
+                    <div class="transaction-details">
+                        <div class="transaction-type">Water Bill</div>
+                        <div class="transaction-date">WASA, KW&SB</div>
+                    </div>
+                    <div class="transaction-amount"><i class="fas fa-chevron-right"></i></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Insurance Screen -->
+        <div class="dashboard" id="insuranceScreen">
+            <div class="back-btn" id="backFromInsurance">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="dashboard-title">Insurance</div>
+            <div class="transaction-list">
+                <div class="transaction-item" style="cursor: pointer;" onclick="showNotification('Health insurance screen opened')">
+                    <div class="transaction-details">
+                        <div class="transaction-type">Health Insurance</div>
+                        <div class="transaction-date">Medical coverage plans</div>
+                    </div>
+                    <div class="transaction-amount"><i class="fas fa-chevron-right"></i></div>
+                </div>
+                <div class="transaction-item" style="cursor: pointer;" onclick="showNotification('Travel insurance screen opened')">
+                    <div class="transaction-details">
+                        <div class="transaction-type">Travel Insurance</div>
+                        <div class="transaction-date">Domestic & International</div>
+                    </div>
+                    <div class="transaction-amount"><i class="fas fa-chevron-right"></i></div>
+                </div>
+                <div class="transaction-item" style="cursor: pointer;" onclick="showNotification('Life insurance screen opened')">
+                    <div class="transaction-details">
+                        <div class="transaction-type">Life Insurance</div>
+                        <div class="transaction-date">Secure your family's future</div>
+                    </div>
+                    <div class="transaction-amount"><i class="fas fa-chevron-right"></i></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- One Rupee Draw Screen -->
+        <div class="dashboard" id="oneRupeeDrawScreen">
+            <div class="back-btn" id="backFromDraw">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="dashboard-title">1 Rupee Draw</div>
+            <div style="text-align: center; padding: 20px;">
+                <div style="font-size: 18px; margin-bottom: 20px;">Try your luck with just Rs. 1!</div>
+                <div style="background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); color: white; padding: 30px; border-radius: 15px; margin-bottom: 20px;">
+                    <div style="font-size: 24px; font-weight: bold;">Grand Prize</div>
+                    <div style="font-size: 32px; margin: 10px 0;">Rs. 1,000,000</div>
+                    <div>Next draw: 15 days remaining</div>
+                </div>
+                <button class="btn" onclick="showNotification('Entered 1 Rupee Draw with Rs. 1')">Enter Draw (Rs. 1)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Predefined credentials
+        const CORRECT_USERNAME = "03045167816";
+        const CORRECT_PASSWORD = "00786";
+        
+        // DOM Elements
+        const loginScreen = document.getElementById('loginScreen');
+        const mainDashboard = document.getElementById('mainDashboard');
+        const sendMoneyForm = document.getElementById('sendMoneyForm');
+        const processingScreen = document.getElementById('processingScreen');
+        const successScreen = document.getElementById('successScreen');
+        const depositForm = document.getElementById('depositForm');
+        const transactionHistory = document.getElementById('transactionHistory');
+        const packageScreen = document.getElementById('packageScreen');
+        const billingScreen = document.getElementById('billingScreen');
+        const insuranceScreen = document.getElementById('insuranceScreen');
+        const oneRupeeDrawScreen = document.getElementById('oneRupeeDrawScreen');
+        const balanceAmount = document.getElementById('balanceAmount');
+        const transactionList = document.getElementById('transactionList');
+        const notification = document.getElementById('notification');
+        
+        // State variables
+        let balance = 45000;
+        let transactions = [
+            { type: 'deposit', amount: 5000, date: '2023-06-15', description: 'Bank Transfer' },
+            { type: 'withdraw', amount: 2000, date: '2023-06-18', description: 'Send to Bank' },
+            { type: 'deposit', amount: 10000, date: '2023-06-20', description: 'Cash Deposit' },
+            { type: 'withdraw', amount: 1500, date: '2023-06-22', description: 'Utility Bill' }
+        ];
+        
+        // Login functionality
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === CORRECT_USERNAME && password === CORRECT_PASSWORD) {
+                loginScreen.style.display = 'none';
+                mainDashboard.style.display = 'block';
+                updateBalanceDisplay();
+                updateTransactionHistory();
+            } else {
+                alert('Invalid username or password. Please try again.');
+            }
+        });
+        
+        // Back to login
+        document.getElementById('backToLogin').addEventListener('click', function() {
+            mainDashboard.style.display = 'none';
+            loginScreen.style.display = 'block';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        });
+        
+        // Send Money button
+        document.getElementById('sendMoneyBtn').addEventListener('click', function() {
+            mainDashboard.style.display = 'none';
+            sendMoneyForm.style.display = 'block';
+        });
+        
+        // Bank items click
+        document.querySelectorAll('.bank-item').forEach(item => {
+            item.addEventListener('click', function() {
+                mainDashboard.style.display = 'none';
+                sendMoneyForm.style.display = 'block';
+            });
+        });
+        
+        // Back from send money form
+        document.getElementById('backFromSendMoney').addEventListener('click', function() {
+            sendMoneyForm.style.display = 'none';
+            mainDashboard.style.display = 'block';
+        });
+        
+        // Send money functionality
+        document.getElementById('sendBtn').addEventListener('click', function() {
+            const accountNumber = document.getElementById('accountNumber').value;
+            const accountName = document.getElementById('accountName').value;
+            const amount = parseInt(document.getElementById('amount').value);
+            
+            if (!accountNumber || !accountName || !amount) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            if (amount > balance) {
+                alert('Insufficient balance');
+                return;
+            }
+            
+            if (amount <= 0) {
+                alert('Amount must be greater than zero');
+                return;
+            }
+            
+            // Show processing screen
+            sendMoneyForm.style.display = 'none';
+            processingScreen.style.display = 'block';
+            
+            // After 5 seconds, show success screen
+            setTimeout(function() {
+                // Generate random transaction ID
+                const txnId = 'TXN-' + Math.floor(1000000000 + Math.random() * 9000000000);
+                document.getElementById('transactionId').textContent = txnId;
+                
+                // Update balance
+                balance -= amount;
+                updateBalanceDisplay();
+                
+                // Add transaction to history
+                transactions.unshift({
+                    type: 'withdraw',
+                    amount: amount,
+                    date: new Date().toISOString().split('T')[0],
+                    description: 'Send to Bank'
+                });
+                updateTransactionHistory();
+                
+                // Show success screen
+                processingScreen.style.display = 'none';
+                successScreen.style.display = 'block';
+            }, 5000);
+        });
+        
+        // Back to dashboard from success
+        document.getElementById('backToDashboard').addEventListener('click', function() {
+            successScreen.style.display = 'none';
+            mainDashboard.style.display = 'block';
+            
+            // Reset form
+            document.getElementById('accountNumber').value = '';
+            document.getElementById('accountName').value = '';
+            document.getElementById('amount').value = '';
+        });
+        
+        // Deposit button
+        document.getElementById('depositBtn').addEventListener('click', function() {
+            mainDashboard.style.display = 'none';
+            depositForm.style.display = 'block';
+        });
+        
+        // Back from deposit form
+        document.getElementById('backFromDeposit').addEventListener('click', function() {
+            depositForm.style.display = 'none';
+            mainDashboard.style.display = 'block';
+        });
+        
+        // Deposit functionality
+        document.getElementById('depositSubmitBtn').addEventListener('click', function() {
+            const amount = parseInt(document.getElementById('depositAmount').value);
+            const method = document.getElementById('depositMethod').value;
+            
+            if (!amount || !method) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            if (amount <= 0) {
+                alert('Amount must be greater than zero');
+                return;
+            }
+            
+            // Update balance
+            balance += amount;
+            updateBalanceDisplay();
+            
+            // Add transaction to history
+            transactions.unshift({
+                type: 'deposit',
+                amount: amount,
+                date: new Date().toISOString().split('T')[0],
+                description: method
+            });
+            updateTransactionHistory();
+            
+            // Show success message
+            showNotification(`Successfully deposited Rs. ${amount}`);
+            
+            // Reset form and go back to dashboard
+            document.getElementById('depositAmount').value = '';
+            document.getElementById('depositMethod').value = '';
+            depositForm.style.display = 'none';
+            mainDashboard.style.display = 'block';
+        });
+        
+        // Transaction history button
+        document.getElementById('transactionHistoryBtn').addEventListener('click', function() {
+            mainDashboard.style.display = 'none';
+            transactionHistory.style.display = 'block';
+        });
+        
+        // Back from transaction history
+        document.getElementById('backFromHistory').addEventListener('click', function() {
+            transactionHistory.style.display = 'none';
+            mainDashboard.style.display = 'block';
+        });
+        
+        // Package button
+        document.getElementById('packageBtn').addEventListener('click', function() {
+            mainDashboard.style.display = 'none';
+            packageScreen.style.display = 'block';
+        });
+        
+        // Back from package
+        document.getElementById('backFromPackage').addEventListener('click', function() {
+            packageScreen.style.display = 'none';
+            mainDashboard.style.display = 'block';
+        });
+        
+        // Billing button
+        document.getElementById('billingBtn').addEventListener('click', function() {
+            mainDashboard.style.display = 'none';
+            billingScreen.style.display = 'block';
+        });
+        
+        // Back from billing
+        document.getElementById('backFromBilling').addEventListener('click', function() {
+            billingScreen.style.display = 'none';
+            mainDashboard.style.display = 'block';
+        });
+        
+        // Insurance button
+        document.getElementById('insuranceBtn').addEventListener('click', function() {
+            mainDashboard.style.display = 'none';
+            insuranceScreen.style.display = 'block';
+        });
+        
+        // Back from insurance
+        document.getElementById('backFromInsurance').addEventListener('click', function() {
+            insuranceScreen.style.display = 'none';
+            mainDashboard.style.display = 'block';
+        });
+        
+        // One Rupee Draw button
+        document.getElementById('oneRupeeDrawBtn').addEventListener('click', function() {
+            mainDashboard.style.display = 'none';
+            oneRupeeDrawScreen.style.display = 'block';
+        });
+        
+        // Back from draw
+        document.getElementById('backFromDraw').addEventListener('click', function() {
+            oneRupeeDrawScreen.style.display = 'none';
+            mainDashboard.style.display = 'block';
+        });
+        
+        // Update balance display
+        function updateBalanceDisplay() {
+            balanceAmount.textContent = `Rs. ${balance.toLocaleString()}`;
+        }
+        
+        // Update transaction history
+        function updateTransactionHistory() {
+            transactionList.innerHTML = '';
+            
+            transactions.forEach(transaction => {
+                const transactionItem = document.createElement('div');
+                transactionItem.className = 'transaction-item';
+                
+                const detailsDiv = document.createElement('div');
+                detailsDiv.className = 'transaction-details';
+                
+                const typeDiv = document.createElement('div');
+                typeDiv.className = 'transaction-type';
+                typeDiv.textContent = transaction.description;
+                
+                const dateDiv = document.createElement('div');
+                dateDiv.className = 'transaction-date';
+                dateDiv.textContent = transaction.date;
+                
+                detailsDiv.appendChild(typeDiv);
+                detailsDiv.appendChild(dateDiv);
+                
+                const amountDiv = document.createElement('div');
+                amountDiv.className = `transaction-amount ${transaction.type}`;
+                amountDiv.textContent = transaction.type === 'deposit' ? 
+                    `+Rs. ${transaction.amount.toLocaleString()}` : 
+                    `-Rs. ${transaction.amount.toLocaleString()}`;
+                
+                transactionItem.appendChild(detailsDiv);
+                transactionItem.appendChild(amountDiv);
+                
+                transactionList.appendChild(transactionItem);
+            });
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.style.display = 'block';
+            notification.style.backgroundColor = '#4CAF50';
+            
+            setTimeout(function() {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Initialize the app
+        updateTransactionHistory();
+    </script>
+</body>
+</html>
